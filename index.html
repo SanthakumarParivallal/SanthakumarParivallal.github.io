@@ -182,6 +182,25 @@
         .stat { padding: 24px 20px; border-radius: 16px; }
         .stat .num { font-weight: 800; font-size: clamp(1.9rem,4vw,2.6rem); background: var(--grad-pm); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1; }
         .stat .lbl { color: var(--muted); font-size: .86rem; margin-top: 8px; font-weight: 300; }
+        /* About — cinematic */
+        #about { position: relative; overflow: hidden; }
+        .about-wrap { position: relative; z-index: 2; max-width: 880px; text-align: center; }
+        .about-lead { font-size: clamp(1.35rem, 3.2vw, 2.4rem); font-weight: 600; line-height: 1.34; letter-spacing: -0.01em; margin: 14px auto 0; color: var(--text); }
+        .about-lead .word { display: inline-block; }
+        .about-lead b { font-weight: 800; background: var(--grad-pm); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .about-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(22px, 6vw, 72px); margin: 46px 0 32px; }
+        .about-stats .astat { text-align: center; }
+        .about-stats .num { font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .about-stats .lbl { color: var(--muted); font-size: .74rem; letter-spacing: .09em; text-transform: uppercase; margin-top: 10px; font-weight: 400; }
+        .about-cta { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
+        .about-icons { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+        .ico3d { position: absolute; width: clamp(58px, 8.5vw, 124px); will-change: transform; filter: drop-shadow(0 16px 30px rgba(224,42,210,0.22)); }
+        .ico3d svg { width: 100%; height: auto; display: block; }
+        .ico-inner { display: block; animation: float 7s ease-in-out infinite; }
+        .i-lock { top: 9%; left: 5%; }
+        .i-shield { top: 13%; right: 6%; } .i-shield .ico-inner { animation-delay: -2.2s; }
+        .i-nodes { bottom: 15%; left: 7%; } .i-nodes .ico-inner { animation-delay: -4s; }
+        .i-key { bottom: 11%; right: 7%; } .i-key .ico-inner { animation-delay: -1.2s; }
 
         /* Skills accordion */
         .skills-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: center; }
@@ -340,6 +359,7 @@
             .cur-dot, .cur-ring { display: none; }
         }
         @media (max-width: 460px) { .stats { grid-template-columns: 1fr; } .wrap { padding: 0 18px; } .proj { padding: 24px; } }
+        @media (max-width: 680px) { .ico3d { width: 46px; opacity: .5; filter: drop-shadow(0 8px 16px rgba(224,42,210,.3)); } .about-stats { gap: 24px 32px; } .i-lock, .i-nodes { left: 2%; } .i-shield, .i-key { right: 2%; } }
         @media (hover: none), (pointer: coarse) { .cur-dot, .cur-ring { display: none !important; } body.cursor-on, body.cursor-on a, body.cursor-on button { cursor: auto !important; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } .rv { opacity: 1; transform: none; } .aura { opacity: .4; } }
     </style>
@@ -417,29 +437,23 @@
 
     <!-- ABOUT -->
     <section id="about">
-        <div class="wrap">
-            <div class="sec-head"><div style="text-align:center"><span class="kicker">About me</span></div><h2 class="sec-title silver">About me</h2></div>
-            <div class="about-grid">
-                <div class="about-copy rv">
-                    <p>I'm a dedicated cyber security professional and <strong>MSc Cyber Security</strong> graduate from Birmingham City University. My path started with a solid foundation in Computer Science and full-stack development, giving me an architectural understanding of how web applications and enterprise networks are actually built.</p>
-                    <p>That's a real advantage in offensive security: <strong>I know how to break systems because I understand how they're built.</strong> I specialise in penetration testing, red team operations and vulnerability assessment.</p>
-                    <p>I keep expanding my skill set with industry-recognised credentials across malware analysis, digital forensics and cloud security — bridging offensive exploitation and defensive remediation to secure tomorrow's infrastructure.</p>
-                    <div class="stats">
-                        <div class="stat glass spot"><div class="num" data-count="15" data-suffix="+">0</div><div class="lbl">Certifications</div></div>
-                        <div class="stat glass spot"><div class="num" data-count="2">0</div><div class="lbl">Degrees · BE + MSc</div></div>
-                        <div class="stat glass spot"><div class="num" data-count="1" data-suffix="st">0</div><div class="lbl">Hackathon win</div></div>
-                        <div class="stat glass spot"><div class="num" data-count="4">0</div><div class="lbl">Projects</div></div>
-                    </div>
-                </div>
-                <div class="facts glass spot rv d1">
-                    <h3>Quick facts</h3>
-                    <div class="frow"><span>Location</span><span>Birmingham, UK</span></div>
-                    <div class="frow"><span>Education</span><span>MSc Cyber Security</span></div>
-                    <div class="frow"><span>Focus</span><span>Offensive Security</span></div>
-                    <div class="frow"><span>Languages</span><span>English, Tamil</span></div>
-                    <div class="frow"><span>Status</span><span>Open to work</span></div>
-                </div>
+        <div class="about-icons" aria-hidden="true">
+            <span class="ico3d i-lock" data-par="0.12"><span class="ico-inner"><svg viewBox="0 0 120 120"><defs><linearGradient id="lkB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff66e8"/><stop offset="1" stop-color="#a8009b"/></linearGradient><linearGradient id="lkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edeef6"/><stop offset="1" stop-color="#9596a8"/></linearGradient></defs><path d="M38 56 V40 a22 22 0 0 1 44 0 V56" fill="none" stroke="url(#lkS)" stroke-width="11" stroke-linecap="round"/><rect x="29" y="53" width="62" height="51" rx="15" fill="url(#lkB)"/><path d="M39 63 q21 -11 42 0" stroke="rgba(255,255,255,.55)" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="76" r="7" fill="#3c0038"/><rect x="56.5" y="76" width="7" height="16" rx="3.5" fill="#3c0038"/></svg></span></span>
+            <span class="ico3d i-shield" data-par="-0.08"><span class="ico-inner"><svg viewBox="0 0 120 120"><defs><linearGradient id="shB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bd88ff"/><stop offset="1" stop-color="#5f16a6"/></linearGradient></defs><path d="M60 13 L97 28 V58 c0 27 -21 41 -37 47 C44 99 23 85 23 58 V28 Z" fill="url(#shB)"/><path d="M60 13 L97 28 V58 c0 27 -21 41 -37 47 Z" fill="rgba(255,255,255,.14)"/><path d="M45 60 l11 11 l20 -25" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <span class="ico3d i-nodes" data-par="0.1"><span class="ico-inner"><svg viewBox="0 0 120 120"><g stroke="rgba(224,42,210,.55)" stroke-width="3"><line x1="60" y1="60" x2="30" y2="33"/><line x1="60" y1="60" x2="92" y2="40"/><line x1="60" y1="60" x2="39" y2="92"/><line x1="60" y1="60" x2="87" y2="86"/></g><circle cx="30" cy="33" r="9" fill="#7621b0"/><circle cx="92" cy="40" r="8" fill="#ff7a2a"/><circle cx="39" cy="92" r="8" fill="#36d0c4"/><circle cx="87" cy="86" r="9" fill="#b600a8"/><circle cx="60" cy="60" r="15" fill="#e02ad2"/><ellipse cx="55" cy="55" rx="6" ry="4" fill="rgba(255,255,255,.5)"/></svg></span></span>
+            <span class="ico3d i-key" data-par="-0.12"><span class="ico-inner"><svg viewBox="0 0 120 120"><defs><linearGradient id="kyB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa64d"/><stop offset="1" stop-color="#e8631a"/></linearGradient></defs><g transform="rotate(45 60 60)"><circle cx="60" cy="33" r="19" fill="none" stroke="url(#kyB)" stroke-width="11"/><circle cx="60" cy="33" r="6" fill="#2a1400"/><rect x="54" y="48" width="12" height="48" rx="4" fill="url(#kyB)"/><rect x="54" y="72" width="22" height="9" rx="3" fill="url(#kyB)"/><rect x="54" y="87" width="16" height="8" rx="3" fill="url(#kyB)"/></g></svg></span></span>
+        </div>
+        <div class="wrap about-wrap">
+            <div class="sec-head"><div style="text-align:center"><span class="kicker">Who I am</span></div><h2 class="sec-title silver">About me</h2></div>
+            <p class="about-lead reveal-text">I'm a cybersecurity professional with an <b>MSc in Cyber Security (Distinction)</b> from Birmingham City University, based in Birmingham, UK. I founded <b>ENUMGRID</b>, a network-enumeration platform, and I specialise in penetration testing, red teaming and digital forensics — I break systems because I understand how they're built. Let's build something secure together.</p>
+            <div class="about-stats rv">
+                <div class="astat"><div class="num" data-count="15" data-suffix="+">0</div><div class="lbl">Certifications</div></div>
+                <div class="astat"><div class="num" data-count="1" data-suffix="st">0</div><div class="lbl">Hackathon win</div></div>
+                <div class="astat"><div class="num" data-count="2">0</div><div class="lbl">Degrees · BE + MSc</div></div>
+                <div class="astat"><div class="num" data-count="4">0</div><div class="lbl">Projects shipped</div></div>
             </div>
+            <div class="about-cta rv d1"><span class="status-chip"><i></i> Open to work</span><a href="#contact" class="btn primary magnetic" data-cursor>Contact me</a></div>
+        </div>
         </div>
     </section>
 
@@ -727,6 +741,7 @@
             var marquee = document.querySelector('.marquee'), mqTrack = document.querySelector('.mq-track');
             var titles = Array.prototype.slice.call(document.querySelectorAll('.sec-title'));
             var frameImg = document.querySelector('.browser img');
+            var pars = Array.prototype.slice.call(document.querySelectorAll('[data-par]'));
 
             if (reduce) {
                 if (tlProg) tlProg.style.transform = 'scaleY(1)';
@@ -790,16 +805,59 @@
                     frameImg.style.transform = 'translate3d(0,' + fo.toFixed(2) + 'px,0) scale(1.1)';
                 }
 
+                // Floating-element parallax ([data-par] = speed/direction)
+                for (var pi = 0; pi < pars.length; pi++) {
+                    var pe = pars[pi], sp = parseFloat(pe.getAttribute('data-par')) || 0.1;
+                    var pr2 = pe.getBoundingClientRect();
+                    var pv = (pr2.top + pr2.height / 2 - vh / 2) * sp;
+                    pv = pv < -90 ? -90 : pv > 90 ? 90 : pv;
+                    pe.style.transform = 'translate3d(0,' + pv.toFixed(1) + 'px,0)';
+                }
+
                 requestAnimationFrame(fx);
             }
             requestAnimationFrame(fx);
         })();
 
+        // ---- GSAP cinematic scroll (word reveal; journey + gallery added below) ----
+        if (window.gsap && window.ScrollTrigger && !reduce) {
+            gsap.registerPlugin(ScrollTrigger);
+
+            function wrapWords(el) {
+                var out = [];
+                Array.prototype.forEach.call(el.childNodes, function (node) {
+                    if (node.nodeType === 3) {
+                        node.textContent.split(/(\s+)/).forEach(function (tok) {
+                            if (/^\s+$/.test(tok)) out.push(document.createTextNode(tok));
+                            else if (tok) { var s = document.createElement('span'); s.className = 'word'; s.textContent = tok; out.push(s); }
+                        });
+                    } else if (node.nodeType === 1) {
+                        var tag = node.tagName.toLowerCase();
+                        node.textContent.split(/(\s+)/).forEach(function (tok) {
+                            if (/^\s+$/.test(tok)) out.push(document.createTextNode(tok));
+                            else if (tok) { var s = document.createElement('span'); s.className = 'word'; var inner = document.createElement(tag); inner.textContent = tok; s.appendChild(inner); out.push(s); }
+                        });
+                    }
+                });
+                el.innerHTML = ''; out.forEach(function (n) { el.appendChild(n); });
+            }
+
+            Array.prototype.forEach.call(document.querySelectorAll('.reveal-text'), function (el) {
+                wrapWords(el);
+                gsap.fromTo(el.querySelectorAll('.word'), { opacity: 0.15 }, {
+                    opacity: 1, ease: 'none', stagger: 0.4,
+                    scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 60%', scrub: 0.5 }
+                });
+            });
+
+            window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+        }
+
         // Count-up
         var counted = false;
         function counts() {
             if (counted) return;
-            var nums = document.querySelectorAll('.stat .num'); if (!nums.length) return;
+            var nums = document.querySelectorAll('[data-count]'); if (!nums.length) return;
             if (nums[0].getBoundingClientRect().top > window.innerHeight - 40) return;
             counted = true;
             nums.forEach(function (el) {
