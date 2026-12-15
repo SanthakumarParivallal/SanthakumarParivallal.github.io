@@ -128,7 +128,10 @@
         /* Hero */
         #home { min-height: 100vh; padding: 0; display: flex; align-items: flex-start; overflow: hidden; }
         #home .hero { position: relative; width: 100%; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 124px 26px 44px; }
-        #sphere { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-46%); z-index: 1; width: min(760px, 92vw); height: min(760px, 92vw); pointer-events: none; }
+        #sphere { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-46%); z-index: 1; width: min(760px, 92vw); height: min(760px, 92vw); pointer-events: none; transition: opacity .8s ease; }
+        #gl { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-46%); z-index: 1; width: min(840px, 96vw); height: min(840px, 96vw); opacity: 0; transition: opacity 1.2s ease; pointer-events: auto; cursor: grab; touch-action: pan-y; }
+        #gl:active { cursor: grabbing; }
+        .webgl-on #sphere { opacity: 0; }
         .hero-emblem { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-47%); z-index: 2; width: clamp(165px,27vw,280px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; -webkit-mask: radial-gradient(circle, #000 56%, transparent 94%); mask: radial-gradient(circle, #000 56%, transparent 94%); filter: drop-shadow(0 0 40px rgba(224,42,210,0.32)); }
         .hero-emblem img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
         .hero-top { position: relative; z-index: 3; text-align: center; }
@@ -378,6 +381,7 @@
     <section id="home">
         <div class="wrap hero">
             <canvas id="sphere" aria-hidden="true"></canvas>
+            <canvas id="gl" aria-hidden="true"></canvas>
             <div class="hero-emblem" aria-hidden="true"><img src="assets/hero-figure.jpg" alt=""></div>
 
             <div class="hero-top">
@@ -652,6 +656,8 @@
 
     <button class="top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
 
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/ScrollTrigger.min.js"></script>
     <script>
     (function () {
         "use strict";
@@ -932,6 +938,99 @@
         });
 
         document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+    </script>
+
+    <!-- Hero WebGL node-network (Three.js) — desktop only, lazy-loaded, 2D canvas is the fallback -->
+    <script>
+    (function () {
+        "use strict";
+        var canvas = document.getElementById('gl');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var big = window.innerWidth >= 900 && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        function webglOK() { try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { return false; } }
+        if (!canvas || reduce || !big || !webglOK()) return;
+
+        import('./assets/vendor/three.module.min.js').then(function (THREE) { build(THREE); }).catch(function () {});
+
+        function dotTexture(THREE) {
+            var c = document.createElement('canvas'); c.width = c.height = 64; var g = c.getContext('2d');
+            var grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(0.35, 'rgba(255,255,255,0.9)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+            g.fillStyle = grd; g.beginPath(); g.arc(32, 32, 32, 0, Math.PI * 2); g.fill();
+            var t = new THREE.CanvasTexture(c); t.needsUpdate = true; return t;
+        }
+
+        function build(THREE) {
+            var renderer;
+            try { renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true }); }
+            catch (e) { return; }
+            renderer.setClearColor(0x000000, 0);
+
+            var scene = new THREE.Scene();
+            var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+            camera.position.z = 3.25;
+            var group = new THREE.Group(); scene.add(group);
+
+            var N = 94, R = 1.4;
+            var pal = [[0.878, 0.164, 0.823], [0.713, 0.0, 0.658], [0.462, 0.129, 0.690], [1.0, 0.478, 0.164], [0.212, 0.816, 0.768]];
+            var pos = new Float32Array(N * 3), col = new Float32Array(N * 3), pp = [];
+            for (var i = 0; i < N; i++) {
+                var phi = Math.acos(1 - 2 * (i + 0.5) / N), th = Math.PI * (1 + Math.sqrt(5)) * i;
+                var x = Math.sin(phi) * Math.cos(th), y = Math.sin(phi) * Math.sin(th), z = Math.cos(phi);
+                pp.push([x * R, y * R, z * R]);
+                pos[i * 3] = x * R; pos[i * 3 + 1] = y * R; pos[i * 3 + 2] = z * R;
+                var c = Math.random() < 0.3 ? pal[(Math.random() * pal.length) | 0] : [0.82, 0.80, 0.87];
+                col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+            }
+            var pg = new THREE.BufferGeometry();
+            pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            pg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+            var points = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.13, map: dotTexture(THREE), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+            group.add(points);
+
+            var lp = [], thr = (R * 0.52) * (R * 0.52);
+            for (var a = 0; a < N; a++) for (var b = a + 1; b < N; b++) {
+                var dx = pp[a][0] - pp[b][0], dy = pp[a][1] - pp[b][1], dz = pp[a][2] - pp[b][2];
+                if (dx * dx + dy * dy + dz * dz < thr) lp.push(pp[a][0], pp[a][1], pp[a][2], pp[b][0], pp[b][1], pp[b][2]);
+            }
+            var lg = new THREE.BufferGeometry();
+            lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
+            group.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xe02ad2, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false })));
+
+            function resize() {
+                var r = canvas.getBoundingClientRect(), w = r.width || 600, h = r.height || 600;
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setSize(w, h, false);
+                camera.aspect = w / h; camera.updateProjectionMatrix();
+            }
+            resize(); window.addEventListener('resize', resize);
+
+            var baseSpin = 0.0016, dragVX = 0, dragVY = 0, dragging = false, px = 0, py = 0, mx = 0, my = 0;
+            canvas.addEventListener('pointerdown', function (e) { dragging = true; px = e.clientX; py = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
+            canvas.addEventListener('pointermove', function (e) {
+                mx = (e.clientX / window.innerWidth - 0.5); my = (e.clientY / window.innerHeight - 0.5);
+                if (!dragging) return; dragVY += (e.clientX - px) * 0.0009; dragVX += (e.clientY - py) * 0.0009; px = e.clientX; py = e.clientY;
+            });
+            function up() { dragging = false; } canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+            window.addEventListener('mousemove', function (e) { mx = (e.clientX / window.innerWidth - 0.5); my = (e.clientY / window.innerHeight - 0.5); });
+
+            var home = document.getElementById('home'); if (home) home.classList.add('webgl-on');
+            var shown = false;
+            function animate() {
+                group.rotation.y += baseSpin + dragVY;
+                group.rotation.x += dragVX;
+                if (group.rotation.x > 0.6) group.rotation.x = 0.6; else if (group.rotation.x < -0.6) group.rotation.x = -0.6;
+                dragVX *= 0.93; dragVY *= 0.93;
+                camera.position.x += (mx * 0.6 - camera.position.x) * 0.045;
+                camera.position.y += (-my * 0.5 - camera.position.y) * 0.045;
+                camera.lookAt(0, 0, 0);
+                renderer.render(scene, camera);
+                if (!shown) { shown = true; canvas.style.opacity = '1'; }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
     })();
     </script>
 </body>
