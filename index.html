@@ -201,6 +201,24 @@
         .i-shield { top: 13%; right: 6%; } .i-shield .ico-inner { animation-delay: -2.2s; }
         .i-nodes { bottom: 15%; left: 7%; } .i-nodes .ico-inner { animation-delay: -4s; }
         .i-key { bottom: 11%; right: 7%; } .i-key .ico-inner { animation-delay: -1.2s; }
+        /* Capabilities — pinned horizontal gallery */
+        .hgal-sec { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 70px 0; }
+        .hgal-head { text-align: center; }
+        .hgal-sub { color: var(--muted); font-weight: 300; margin-top: 12px; }
+        .hgal { margin-top: 44px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .hgal::-webkit-scrollbar { display: none; }
+        .hgal.pinned { overflow: hidden; }
+        .hgal-track { display: flex; gap: 26px; padding: 12px clamp(18px, 7vw, 90px); width: max-content; }
+        .hcard { flex: 0 0 min(400px, 80vw); border-radius: 22px; padding: 34px; background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.012)); border: 1px solid var(--stroke); position: relative; overflow: hidden; min-height: 310px; display: flex; flex-direction: column; transition: transform .35s, border-color .35s; }
+        .hcard::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--grad-pm); }
+        .hcard.win::after { background: linear-gradient(90deg, var(--orange), var(--magenta)); }
+        .hcard:hover { transform: translateY(-6px); border-color: var(--stroke-str); }
+        .hc-num { font-family: var(--mono); font-weight: 800; font-size: 2.5rem; color: transparent; -webkit-text-stroke: 1.4px var(--stroke-str); line-height: 1; }
+        .hcard.win .hc-num { -webkit-text-stroke: 1.4px var(--orange); }
+        .hcard h3 { font-weight: 700; text-transform: uppercase; font-size: 1.32rem; margin: 18px 0 10px; letter-spacing: .01em; }
+        .hcard p { color: var(--muted); font-weight: 300; font-size: .97rem; flex: 1; }
+        .hc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+        .hc-tags span { font-family: var(--mono); font-size: .68rem; color: var(--muted); border: 1px solid var(--stroke); border-radius: 999px; padding: 5px 11px; }
 
         /* Skills accordion */
         .skills-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: center; }
@@ -262,7 +280,7 @@
         .proj-link-m { display: none; }
 
         /* Timeline */
-        .timeline { position: relative; max-width: 860px; margin: 0 auto; }
+        .timeline { position: relative; max-width: 860px; margin: 0 auto; perspective: 1100px; }
         .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: rgba(255,255,255,0.09); }
         .tl-prog { position: absolute; left: 7px; top: 8px; width: 2px; height: calc(100% - 16px); background: linear-gradient(var(--purple), var(--magenta), var(--orange)); transform-origin: top center; transform: scaleY(0); box-shadow: 0 0 14px rgba(224,42,210,0.55); will-change: transform; }
         .tl { position: relative; padding: 0 0 40px 42px; }
@@ -457,6 +475,25 @@
         </div>
     </section>
 
+    <!-- CAPABILITIES — pinned horizontal gallery -->
+    <section id="focus" class="hgal-sec">
+        <div class="wrap hgal-head">
+            <div style="text-align:center"><span class="kicker">What I bring</span></div>
+            <h2 class="sec-title silver">Capabilities</h2>
+            <p class="hgal-sub">Six disciplines I work across — keep scrolling to move through them.</p>
+        </div>
+        <div class="hgal" id="hgal">
+            <div class="hgal-track" id="hgalTrack">
+                <article class="hcard spot"><span class="hc-num">01</span><h3>Penetration Testing</h3><p>Black-box to white-box testing of web apps, networks and APIs with a real attacker's mindset.</p><div class="hc-tags"><span>OWASP Top 10</span><span>Burp Suite</span><span>Exploitation</span></div></article>
+                <article class="hcard spot"><span class="hc-num">02</span><h3>Red Team Ops</h3><p>Adversary emulation, social engineering and post-exploitation that mirror how real intrusions unfold.</p><div class="hc-tags"><span>Metasploit</span><span>C2</span><span>Evasion</span></div></article>
+                <article class="hcard spot"><span class="hc-num">03</span><h3>Digital Forensics</h3><p>Turning signals into evidence across disk, memory and logs — then driving containment.</p><div class="hc-tags"><span>Autopsy</span><span>Volatility</span><span>Incident Response</span></div></article>
+                <article class="hcard spot"><span class="hc-num">04</span><h3>Malware Analysis</h3><p>Static and dynamic triage of malicious binaries to understand capability, intent and indicators.</p><div class="hc-tags"><span>Sandboxing</span><span>Reversing</span><span>YARA</span></div></article>
+                <article class="hcard spot"><span class="hc-num">05</span><h3>Cloud Security</h3><p>Reviewing cloud workloads and identity for misconfiguration and privilege-escalation paths.</p><div class="hc-tags"><span>AWS</span><span>IAM</span><span>Hardening</span></div></article>
+                <article class="hcard win spot"><span class="hc-num">06</span><h3>Threat Intel &amp; Monitoring</h3><p>SIEM detection, threat hunting and risk scoring — the thinking behind ENUMGRID.</p><div class="hc-tags"><span>Splunk</span><span>SOC</span><span>Risk Scoring</span></div></article>
+            </div>
+        </div>
+    </section>
+
     <!-- SKILLS -->
     <section id="skills">
         <div class="wrap">
@@ -581,13 +618,13 @@
     <section id="experience">
         <div class="wrap">
             <div class="sec-head"><div style="text-align:center"><span class="kicker">The road so far</span></div><h2 class="sec-title">Journey</h2></div>
-            <div class="timeline">
+            <div class="timeline gsap-tl">
                 <div class="tl-prog" aria-hidden="true"></div>
-                <div class="tl rv"><div class="date">SEP 2025 — SEP 2026</div><h3>MSc Cyber Security</h3><div class="org">Birmingham City University, UK</div><p>Advanced study of offensive security and risk management, graduating with Distinction.</p></div>
-                <div class="tl rv"><div class="date">DEC 2025</div><h3>Cyber Security Intern</h3><div class="org">Deloitte · Job Simulation</div><p>Analysed enterprise security frameworks and assisted in evaluating organisational risk postures.</p></div>
-                <div class="tl rv"><div class="date">DEC 2025</div><h3>Analyst Intern</h3><div class="org">Tata Group · Job Simulation</div><p>Performed analytical tasks in threat monitoring and security incident-response simulations.</p></div>
-                <div class="tl rv"><div class="date">FEB 2024 — AUG 2024</div><h3>Full Stack Developer</h3><div class="org">Invoking System Pvt. Ltd.</div><p>Collaborated with senior developers to build an export website using React and JavaScript.</p></div>
-                <div class="tl rv"><div class="date">APR 2019 — APR 2023</div><h3>B.E. Computer Science &amp; Engineering</h3><div class="org">Anjalai Ammal Mahalingam Engineering College, India</div><p>First Class honours (80%) — the engineering foundation for my security work.</p></div>
+                <div class="tl"><div class="date">SEP 2025 — SEP 2026</div><h3>MSc Cyber Security</h3><div class="org">Birmingham City University, UK</div><p>Advanced study of offensive security and risk management, graduating with Distinction.</p></div>
+                <div class="tl"><div class="date">DEC 2025</div><h3>Cyber Security Intern</h3><div class="org">Deloitte · Job Simulation</div><p>Analysed enterprise security frameworks and assisted in evaluating organisational risk postures.</p></div>
+                <div class="tl"><div class="date">DEC 2025</div><h3>Analyst Intern</h3><div class="org">Tata Group · Job Simulation</div><p>Performed analytical tasks in threat monitoring and security incident-response simulations.</p></div>
+                <div class="tl"><div class="date">FEB 2024 — AUG 2024</div><h3>Full Stack Developer</h3><div class="org">Invoking System Pvt. Ltd.</div><p>Collaborated with senior developers to build an export website using React and JavaScript.</p></div>
+                <div class="tl"><div class="date">APR 2019 — APR 2023</div><h3>B.E. Computer Science &amp; Engineering</h3><div class="org">Anjalai Ammal Mahalingam Engineering College, India</div><p>First Class honours (80%) — the engineering foundation for my security work.</p></div>
             </div>
         </div>
     </section>
@@ -849,6 +886,29 @@
                     scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 60%', scrub: 0.5 }
                 });
             });
+
+            // Journey — cinematic scrubbed 3D entrance per entry
+            Array.prototype.forEach.call(document.querySelectorAll('.gsap-tl .tl'), function (card) {
+                gsap.from(card, {
+                    opacity: 0, y: 72, rotateX: -24, scale: 0.95, transformOrigin: '50% 0%',
+                    ease: 'power2.out',
+                    scrollTrigger: { trigger: card, start: 'top 90%', end: 'top 56%', scrub: 0.6 }
+                });
+            });
+
+            // Capabilities — pin the section and scrub the card row sideways (desktop); swipe elsewhere
+            var hgal = document.getElementById('hgal'), htrack = document.getElementById('hgalTrack'), hsec = document.getElementById('focus');
+            if (hgal && htrack && hsec && window.innerWidth >= 900) {
+                var hlen = function () { return Math.max(0, htrack.scrollWidth - window.innerWidth); };
+                hgal.classList.add('pinned');
+                gsap.to(htrack, {
+                    x: function () { return -hlen(); }, ease: 'none',
+                    scrollTrigger: {
+                        trigger: hsec, start: 'top top', end: function () { return '+=' + hlen(); },
+                        pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true
+                    }
+                });
+            }
 
             window.addEventListener('load', function () { ScrollTrigger.refresh(); });
         }
