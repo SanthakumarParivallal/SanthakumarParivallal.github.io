@@ -153,8 +153,8 @@
 
         /* Marquee */
         .marquee { overflow: hidden; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); padding: 20px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); background: rgba(255,255,255,0.015); }
-        .mq-track { display: flex; gap: 46px; width: max-content; animation: mq 30s linear infinite; }
-        .marquee:hover .mq-track { animation-play-state: paused; }
+        .mq-track { display: flex; gap: 46px; width: max-content; animation: mq 30s linear infinite; will-change: transform; }
+        .marquee.js-mq .mq-track { animation: none; }
         .mq-track span { font-weight: 700; text-transform: uppercase; font-size: 1.15rem; color: var(--muted); display: inline-flex; align-items: center; gap: 46px; white-space: nowrap; letter-spacing: .02em; }
         .mq-track span::after { content: '◆'; color: var(--magenta); font-size: .7rem; }
         @keyframes mq { to { transform: translateX(-50%); } }
@@ -213,7 +213,7 @@
         .browser-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--stroke-str); display: block; }
         .browser-bar i:nth-child(1){ background:#ff5f57; } .browser-bar i:nth-child(2){ background:#febc2e; } .browser-bar i:nth-child(3){ background:#28c840; }
         .browser-bar .url { margin-left: 10px; font-family: var(--mono); font-size: .72rem; color: var(--dim); background: rgba(255,255,255,0.04); border-radius: 7px; padding: 6px 12px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .browser img { width: 100%; height: auto; display: block; }
+        .browser img { width: 100%; height: auto; display: block; will-change: transform; }
         .founder-brand { font-weight: 800; text-transform: uppercase; letter-spacing: .02em; font-size: 1.7rem; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
         .founder-brand .g { color: var(--orange); }
         .founder-brand .ver { font-family: var(--mono); font-size: .62rem; font-weight: 500; letter-spacing: .08em; color: var(--muted); border: 1px solid var(--stroke); padding: 4px 10px; border-radius: 999px; text-transform: none; }
@@ -241,11 +241,13 @@
 
         /* Timeline */
         .timeline { position: relative; max-width: 860px; margin: 0 auto; }
-        .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--purple), var(--magenta), var(--orange), transparent); }
+        .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: rgba(255,255,255,0.09); }
+        .tl-prog { position: absolute; left: 7px; top: 8px; width: 2px; height: calc(100% - 16px); background: linear-gradient(var(--purple), var(--magenta), var(--orange)); transform-origin: top center; transform: scaleY(0); box-shadow: 0 0 14px rgba(224,42,210,0.55); will-change: transform; }
         .tl { position: relative; padding: 0 0 40px 42px; }
         .tl:last-child { padding-bottom: 0; }
-        .tl::before { content: ''; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--magenta); box-shadow: 0 0 0 5px rgba(224,42,210,0.12); transition: .3s; }
-        .tl:hover::before { background: var(--magenta); box-shadow: 0 0 0 5px rgba(224,42,210,0.22), 0 0 18px var(--magenta); }
+        .tl::before { content: ''; position: absolute; left: -1px; top: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 2px solid rgba(224,42,210,0.4); box-shadow: 0 0 0 5px rgba(224,42,210,0.08); transition: transform .5s cubic-bezier(.16,.84,.34,1), background .5s, border-color .5s, box-shadow .5s; }
+        .tl.active::before { background: var(--magenta); border-color: var(--magenta); box-shadow: 0 0 0 5px rgba(224,42,210,0.18), 0 0 22px var(--magenta); transform: scale(1.14); }
+        .tl:hover::before { border-color: var(--magenta); box-shadow: 0 0 0 5px rgba(224,42,210,0.24), 0 0 22px var(--magenta); }
         .tl .date { font-family: var(--mono); font-size: .76rem; color: var(--magenta); letter-spacing: .1em; }
         .tl h3 { font-weight: 700; text-transform: uppercase; font-size: 1.15rem; margin: 8px 0 4px; letter-spacing: .01em; }
         .tl .org { color: var(--text); font-weight: 500; font-size: .95rem; margin-bottom: 8px; }
@@ -303,8 +305,10 @@
         .top.show { opacity: 1; transform: none; pointer-events: auto; }
         .top:hover { border-color: var(--magenta); transform: translateY(-3px); }
 
-        .rv { opacity: 0; transform: translateY(30px); transition: opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1); }
-        .rv.in { opacity: 1; transform: none; }
+        .rv { opacity: 0; transform: translateY(42px) scale(.986); filter: blur(7px); transition: opacity .85s cubic-bezier(.16,.84,.34,1), transform .95s cubic-bezier(.16,.84,.34,1), filter .85s ease; will-change: opacity, transform; }
+        .rv.in { opacity: 1; transform: none; filter: none; }
+        .rv[data-rv="left"] { transform: translateX(-52px) scale(.99); } .rv[data-rv="right"] { transform: translateX(52px) scale(.99); } .rv[data-rv="scale"] { transform: scale(.9); filter: blur(10px); }
+        .rv.stg { transition-delay: calc(var(--i, 0) * 70ms); }
         .rv.d1 { transition-delay: .08s; } .rv.d2 { transition-delay: .16s; } .rv.d3 { transition-delay: .24s; }
 
         /* Responsive */
@@ -560,6 +564,7 @@
         <div class="wrap">
             <div class="sec-head"><div style="text-align:center"><span class="kicker">The road so far</span></div><h2 class="sec-title">Journey</h2></div>
             <div class="timeline">
+                <div class="tl-prog" aria-hidden="true"></div>
                 <div class="tl rv"><div class="date">SEP 2025 — SEP 2026</div><h3>MSc Cyber Security</h3><div class="org">Birmingham City University, UK</div><p>Advanced study of offensive security and risk management, graduating with Distinction.</p></div>
                 <div class="tl rv"><div class="date">DEC 2025</div><h3>Cyber Security Intern</h3><div class="org">Deloitte · Job Simulation</div><p>Analysed enterprise security frameworks and assisted in evaluating organisational risk postures.</p></div>
                 <div class="tl rv"><div class="date">DEC 2025</div><h3>Analyst Intern</h3><div class="org">Tata Group · Job Simulation</div><p>Performed analytical tasks in threat monitoring and security incident-response simulations.</p></div>
@@ -701,6 +706,88 @@
             var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
             rvs.forEach(function (el) { io.observe(el); });
         } else { rvs.forEach(function (el) { el.classList.add('in'); }); }
+
+        // Stagger grouped reveals (cascade within a section)
+        [['.timeline .tl', 8], ['#certGrid .cert', 8], ['.proj', 6], ['.feat li', 6]].forEach(function (g) {
+            Array.prototype.forEach.call(document.querySelectorAll(g[0]), function (el, i) {
+                if (el.classList.contains('rv')) { el.classList.add('stg'); el.style.setProperty('--i', i % g[1]); }
+            });
+        });
+
+        // ---- Modern scroll effects: timeline draw, reactive marquee, parallax drift ----
+        (function () {
+            var timeline = document.querySelector('.timeline'), tlProg = document.querySelector('.tl-prog');
+            var tlItems = Array.prototype.slice.call(document.querySelectorAll('.tl'));
+            var marquee = document.querySelector('.marquee'), mqTrack = document.querySelector('.mq-track');
+            var titles = Array.prototype.slice.call(document.querySelectorAll('.sec-title'));
+            var frameImg = document.querySelector('.browser img');
+
+            if (reduce) {
+                if (tlProg) tlProg.style.transform = 'scaleY(1)';
+                tlItems.forEach(function (t) { t.classList.add('active'); });
+                return;
+            }
+
+            var mqHalf = 0, mqX = 0, mqHover = false;
+            if (mqTrack && marquee) {
+                marquee.classList.add('js-mq');
+                marquee.addEventListener('mouseenter', function () { mqHover = true; });
+                marquee.addEventListener('mouseleave', function () { mqHover = false; });
+            }
+            function measure() {
+                if (!mqTrack) return;
+                var mid = mqTrack.children[(mqTrack.children.length / 2) | 0];
+                mqHalf = mid ? mid.offsetLeft : mqTrack.scrollWidth / 2;
+            }
+            measure(); window.addEventListener('resize', measure); window.addEventListener('load', measure);
+
+            var lastY = window.scrollY || 0, vel = 0;
+            function fx() {
+                var y = window.scrollY || 0, raw = y - lastY; lastY = y;
+                vel += (raw - vel) * 0.2;
+                var vh = window.innerHeight;
+
+                // Reactive marquee — idle drift, scroll adds speed + flips direction
+                if (mqTrack && mqHalf) {
+                    var moving = Math.abs(vel) > 0.25 && !mqHover;
+                    var dir = moving ? (vel < 0 ? 1 : -1) : -1;
+                    var sp = mqHover ? 0 : 0.55 + (moving ? Math.min(Math.abs(vel) * 0.4, 16) : 0);
+                    mqX += dir * sp;
+                    if (mqX <= -mqHalf) mqX += mqHalf; else if (mqX > 0) mqX -= mqHalf;
+                    mqTrack.style.transform = 'translate3d(' + mqX.toFixed(2) + 'px,0,0)';
+                }
+
+                // Timeline draws as it enters; dots light up when reached
+                if (timeline && tlProg) {
+                    var r = timeline.getBoundingClientRect(), act = vh * 0.6;
+                    var p = (act - r.top) / r.height; p = p < 0 ? 0 : p > 1 ? 1 : p;
+                    tlProg.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+                    for (var i = 0; i < tlItems.length; i++) {
+                        var dr = tlItems[i].getBoundingClientRect();
+                        if (dr.top + 12 < act) tlItems[i].classList.add('active'); else tlItems[i].classList.remove('active');
+                    }
+                }
+
+                // Gentle counter-parallax on the giant section titles (bounded)
+                for (var k = 0; k < titles.length; k++) {
+                    var tr = titles[k].getBoundingClientRect();
+                    var to = (tr.top + tr.height / 2 - vh / 2) * -0.04;
+                    to = to < -18 ? -18 : to > 18 ? 18 : to;
+                    titles[k].style.transform = 'translate3d(0,' + to.toFixed(2) + 'px,0)';
+                }
+
+                // Depth parallax of the product shot inside its browser frame (clamped within headroom)
+                if (frameImg) {
+                    var fr = frameImg.getBoundingClientRect();
+                    var fo = (fr.top + fr.height / 2 - vh / 2) * 0.03;
+                    fo = fo < -14 ? -14 : fo > 14 ? 14 : fo;
+                    frameImg.style.transform = 'translate3d(0,' + fo.toFixed(2) + 'px,0) scale(1.1)';
+                }
+
+                requestAnimationFrame(fx);
+            }
+            requestAnimationFrame(fx);
+        })();
 
         // Count-up
         var counted = false;
