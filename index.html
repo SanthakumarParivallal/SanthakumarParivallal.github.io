@@ -933,8 +933,11 @@
         var secs = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
         var links = Array.prototype.slice.call(navLinks.querySelectorAll('a[href^="#"]'));
         function spy() {
-            var pos = (window.scrollY || 0) + 140, cur = '';
-            secs.forEach(function (s) { if (s.offsetTop <= pos) cur = s.id; });
+            var line = 150, cur = '';
+            for (var i = 0; i < secs.length; i++) {
+                var r = secs[i].getBoundingClientRect();
+                if (r.top <= line && r.bottom > line) { cur = secs[i].id; break; }
+            }
             links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
         }
         window.addEventListener('scroll', spy, { passive: true }); spy();
