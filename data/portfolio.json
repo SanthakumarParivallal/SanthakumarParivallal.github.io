@@ -1,0 +1,151 @@
+{
+  "identity": {
+    "name": "Santhakumar Parivallal",
+    "first": "SANTHAKUMAR",
+    "last": "PARIVALLAL",
+    "handle": "santhakumar@enumgrid",
+    "kicker": "CYBER SECURITY // PENETRATION TESTING // RED TEAM",
+    "roles": ["Penetration Tester", "Red Team Operator", "ISO 27001 Lead Auditor", "Digital Forensics Investigator", "Security Analyst"],
+    "intro": "Founder of ENUMGRID — I break systems because I understand how they're built.",
+    "location": "Birmingham, United Kingdom",
+    "boot": [
+      "root@enumgrid:~# ./init_secure_session",
+      "[ ok ] loading identity module",
+      "[ ok ] mounting /dev/portfolio",
+      "[ ok ] decrypting credentials  ...  15+ verified",
+      "[ ok ] establishing uplink  ...  birmingham.uk",
+      "[ ok ] arming red-team toolkit",
+      "access granted — welcome, operator"
+    ]
+  },
+  "social": {
+    "github": "https://github.com/SanthakumarParivallal",
+    "linkedin": "https://www.linkedin.com/in/santhakumar-parivallal-81307230a",
+    "email": "santha6383@gmail.com",
+    "whatsapp": "https://wa.me/447435709629",
+    "whatsappLabel": "+44 7435 709629"
+  },
+  "nav": [
+    { "id": "about", "label": "About" },
+    { "id": "arsenal", "label": "Arsenal" },
+    { "id": "enumgrid", "label": "ENUMGRID" },
+    { "id": "projects", "label": "Projects" },
+    { "id": "journey", "label": "Journey" },
+    { "id": "certs", "label": "Certs" },
+    { "id": "contact", "label": "Contact" }
+  ],
+  "about": {
+    "kicker": "// whoami",
+    "heading": "Who I am",
+    "body": "I'm a cyber security professional with an MSc in Cyber Security (Distinction) from Birmingham City University, based in Birmingham, UK. I founded ENUMGRID, a network-enumeration platform, and I specialise in penetration testing, red teaming and digital forensics — I break systems because I understand how they're built.",
+    "signature": "Let's build something secure together."
+  },
+  "stats": [
+    { "value": 15, "suffix": "+", "label": "Certifications" },
+    { "value": 1, "suffix": "", "label": "Hackathon win" },
+    { "value": 2, "suffix": "", "label": "Degrees · BE + MSc" },
+    { "value": 4, "suffix": "", "label": "Projects shipped" }
+  ],
+  "arsenal": {
+    "kicker": "// capabilities",
+    "heading": "Arsenal",
+    "items": [
+      { "id": "01", "name": "Penetration Testing", "desc": "Black-box to white-box testing of web apps, networks and APIs with a real attacker's mindset.", "tags": ["Web", "Network", "API"] },
+      { "id": "02", "name": "Red Team Ops", "desc": "Adversary emulation, social engineering and post-exploitation that mirror real intrusions.", "tags": ["C2", "Phishing", "Post-ex"] },
+      { "id": "03", "name": "Digital Forensics", "desc": "Turning signals into evidence across disk, memory and logs — then driving containment.", "tags": ["DFIR", "Memory", "Logs"] },
+      { "id": "04", "name": "Malware Analysis", "desc": "Static and dynamic triage of malicious binaries to understand capability and intent.", "tags": ["Static", "Dynamic", "Triage"] },
+      { "id": "05", "name": "Cloud Security", "desc": "Reviewing cloud workloads and identity for misconfiguration and privilege-escalation paths.", "tags": ["IAM", "Config", "Priv-esc"] },
+      { "id": "06", "name": "Threat Intel & Monitoring", "desc": "SIEM detection, threat hunting and risk scoring — the thinking behind ENUMGRID.", "tags": ["SIEM", "Hunting", "CVE"] }
+    ]
+  },
+  "enumgrid": {
+    "kicker": "// founder · product",
+    "name": "ENUMGRID",
+    "version": "v2.1.0",
+    "tagline": "One tool for the CLI and the web cockpit.",
+    "body": "ENUMGRID pairs Angry-IP-style host discovery with nmap-depth service and version detection, live CVE intelligence and risk scoring — driven by a FastAPI backend and surfaced in a real-time web cockpit. Every result is a real scan, never simulated.",
+    "features": [
+      "Angry-IP-style discovery with nmap depth",
+      "Live CVE intelligence & risk scoring",
+      "Ping-sweep → nmap enumeration pipeline",
+      "Matrix & topology views with live drift tracking",
+      "One platform for the CLI and the web cockpit"
+    ],
+    "tags": ["FastAPI", "Python", "Nmap", "CVE Intel", "Risk Scoring"],
+    "status": "In active development",
+    "image": "/assets/enumgrid-cockpit.webp"
+  },
+  "projects": [
+    {
+      "num": "01",
+      "role": "1st place · BCU Hackathon",
+      "title": "Privilege Escalation Detection & IAM Risk Analysis",
+      "desc": "An award-winning platform that treats user permissions as an attack surface. Graph-based access modelling uncovers hidden escalation paths, backed by an IAM risk dashboard and MITRE ATT&CK-aligned intelligence.",
+      "tech": ["Graph modelling", "IAM", "MITRE ATT&CK"],
+      "link": "https://www.linkedin.com/in/santhakumar-parivallal-81307230a",
+      "linkLabel": "See on LinkedIn",
+      "featured": true
+    },
+    {
+      "num": "02",
+      "role": "Machine Learning",
+      "title": "Brute Force Attack Detection",
+      "desc": "An ML model that accurately identifies, classifies and helps mitigate brute-force attack vectors within network traffic data.",
+      "tech": ["Python", "scikit-learn", "Network traffic"],
+      "link": "https://github.com/SanthakumarParivallal/Brute-Force-Attack-Detection-using-Machine-learning",
+      "linkLabel": "View repository",
+      "featured": false
+    },
+    {
+      "num": "03",
+      "role": "Hybrid AI + ML",
+      "title": "RT-IoT2022 Flow Duration Prediction",
+      "desc": "A hybrid AI and ML solution for IoT network security that predicts network-flow duration and rapidly identifies anomalous behaviour.",
+      "tech": ["Python", "Hybrid AI", "IoT security"],
+      "link": "https://github.com/SanthakumarParivallal/Predicting-IoT-Network-Flow-Duration",
+      "linkLabel": "View repository",
+      "featured": false
+    }
+  ],
+  "journey": [
+    { "date": "SEP 2025 — SEP 2026", "title": "MSc Cyber Security", "org": "Birmingham City University, UK", "desc": "Advanced study of offensive security and risk management, graduating with Distinction.", "tag": "Education" },
+    { "date": "DEC 2025", "title": "Cyber Security Intern", "org": "Deloitte · Job Simulation", "desc": "Analysed enterprise security frameworks and assisted in evaluating organisational risk postures.", "tag": "Experience" },
+    { "date": "DEC 2025", "title": "Analyst Intern", "org": "Tata Group · Job Simulation", "desc": "Performed analytical tasks in threat monitoring and security incident-response simulations.", "tag": "Experience" },
+    { "date": "FEB 2024 — AUG 2024", "title": "Full Stack Developer", "org": "Invoking System Pvt. Ltd.", "desc": "Collaborated with senior developers to build an export website using React and JavaScript.", "tag": "Experience" },
+    { "date": "APR 2019 — APR 2023", "title": "B.E. Computer Science & Engineering", "org": "Anjalai Ammal Mahalingam Engineering College, India", "desc": "First Class honours (80%) — the engineering foundation for my security work.", "tag": "Education" }
+  ],
+  "certFilters": [
+    { "id": "all", "label": "All" },
+    { "id": "academic", "label": "Academic" },
+    { "id": "offensive", "label": "Offensive" },
+    { "id": "defensive", "label": "Defensive" },
+    { "id": "foundational", "label": "Foundational" },
+    { "id": "dev", "label": "Dev & Data" }
+  ],
+  "certs": [
+    { "cat": "academic", "catLabel": "Academic", "title": "MSc Cyber Security (Distinction)", "meta": "Birmingham City University · Oct 2026" },
+    { "cat": "academic", "catLabel": "Academic", "title": "B.E. Computer Science & Engineering", "meta": "Anna University, India · Apr 2023 · First Class" },
+    { "cat": "offensive", "catLabel": "Offensive", "title": "1st Place — Cyber Security Hackathon", "meta": "BCU STEAMhouse · Winner" },
+    { "cat": "offensive", "catLabel": "Offensive", "title": "Certified Red Team Ops Management", "meta": "Red Team Leaders · Passed" },
+    { "cat": "offensive", "catLabel": "Offensive", "title": "Ethical Hacking Essentials (EHE)", "meta": "EC-Council · Badge" },
+    { "cat": "offensive", "catLabel": "Offensive", "title": "Web Hacking for Beginners", "meta": "Acquired 2023" },
+    { "cat": "offensive", "catLabel": "Offensive", "title": "SQL Injection Unlocked", "meta": "SQLi Web Attacks · 2024" },
+    { "cat": "defensive", "catLabel": "Defensive", "title": "Digital Forensics & Incident Investigation", "meta": "Red Team Leaders · Completed" },
+    { "cat": "defensive", "catLabel": "Defensive", "title": "Foundations of Log Analysis", "meta": "Red Team Leaders · Completed" },
+    { "cat": "defensive", "catLabel": "Defensive", "title": "Malware Analysis Introduction v1", "meta": "Red Team Leaders · Completed" },
+    { "cat": "foundational", "catLabel": "Foundational", "title": "ISO/IEC 27001 Lead Auditor", "meta": "Mastermind Assurance", "link": "https://learn.mastermindassurance.com/certificates/ci9erlkibc" },
+    { "cat": "foundational", "catLabel": "Foundational", "title": "Certified Cyber Security Educator", "meta": "Red Team Leaders · Passed" },
+    { "cat": "foundational", "catLabel": "Foundational", "title": "Certified in Cybersecurity (CC)", "meta": "ISC2 · 2026" },
+    { "cat": "dev", "catLabel": "Development", "title": "Full-Stack with Spring Boot & React", "meta": "Acquired 2024" },
+    { "cat": "dev", "catLabel": "Development", "title": "JavaScript, jQuery & Vue JS", "meta": "Acquired 2024" },
+    { "cat": "dev", "catLabel": "Development", "title": "Python for Data Science A-Z", "meta": "EDA · 2024" },
+    { "cat": "dev", "catLabel": "Development", "title": "Java Programming", "meta": "Udemy · 2021" },
+    { "cat": "dev", "catLabel": "Development", "title": "Web Designing Master Classes", "meta": "Udemy · 2021" }
+  ],
+  "contact": {
+    "kicker": "// establish uplink",
+    "heading": "Let's talk",
+    "sub": "Have a role, project or question in mind? Open a channel and I'll respond.",
+    "closing": "Available for security roles and collaborations."
+  }
+}
