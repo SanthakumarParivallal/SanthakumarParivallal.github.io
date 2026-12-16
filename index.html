@@ -128,7 +128,10 @@
         /* Hero */
         #home { min-height: 100vh; padding: 0; display: flex; align-items: flex-start; overflow: hidden; }
         #home .hero { position: relative; width: 100%; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 124px 26px 44px; }
-        #sphere { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-46%); z-index: 1; width: min(760px, 92vw); height: min(760px, 92vw); pointer-events: none; }
+        #sphere { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-46%); z-index: 1; width: min(760px, 92vw); height: min(760px, 92vw); pointer-events: none; transition: opacity .8s ease; }
+        #gl { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-46%); z-index: 1; width: min(840px, 96vw); height: min(840px, 96vw); opacity: 0; transition: opacity 1.2s ease; pointer-events: auto; cursor: grab; touch-action: pan-y; }
+        #gl:active { cursor: grabbing; }
+        .webgl-on #sphere { opacity: 0; }
         .hero-emblem { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-47%); z-index: 2; width: clamp(165px,27vw,280px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; -webkit-mask: radial-gradient(circle, #000 56%, transparent 94%); mask: radial-gradient(circle, #000 56%, transparent 94%); filter: drop-shadow(0 0 40px rgba(224,42,210,0.32)); }
         .hero-emblem img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
         .hero-top { position: relative; z-index: 3; text-align: center; }
@@ -179,6 +182,43 @@
         .stat { padding: 24px 20px; border-radius: 16px; }
         .stat .num { font-weight: 800; font-size: clamp(1.9rem,4vw,2.6rem); background: var(--grad-pm); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1; }
         .stat .lbl { color: var(--muted); font-size: .86rem; margin-top: 8px; font-weight: 300; }
+        /* About — cinematic */
+        #about { position: relative; overflow: hidden; }
+        .about-wrap { position: relative; z-index: 2; max-width: 880px; text-align: center; }
+        .about-lead { font-size: clamp(1.35rem, 3.2vw, 2.4rem); font-weight: 600; line-height: 1.34; letter-spacing: -0.01em; margin: 14px auto 0; color: var(--text); }
+        .about-lead .word { display: inline-block; }
+        .about-lead b { font-weight: 800; background: var(--grad-pm); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .about-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(22px, 6vw, 72px); margin: 46px 0 32px; }
+        .about-stats .astat { text-align: center; }
+        .about-stats .num { font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; background: var(--silver); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .about-stats .lbl { color: var(--muted); font-size: .74rem; letter-spacing: .09em; text-transform: uppercase; margin-top: 10px; font-weight: 400; }
+        .about-cta { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
+        .about-icons { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+        .ico3d { position: absolute; width: clamp(58px, 8.5vw, 124px); will-change: transform; filter: drop-shadow(0 16px 30px rgba(224,42,210,0.22)); }
+        .ico3d svg { width: 100%; height: auto; display: block; }
+        .ico-inner { display: block; animation: float 7s ease-in-out infinite; }
+        .i-lock { top: 9%; left: 5%; }
+        .i-shield { top: 13%; right: 6%; } .i-shield .ico-inner { animation-delay: -2.2s; }
+        .i-nodes { bottom: 15%; left: 7%; } .i-nodes .ico-inner { animation-delay: -4s; }
+        .i-key { bottom: 11%; right: 7%; } .i-key .ico-inner { animation-delay: -1.2s; }
+        /* Capabilities — pinned horizontal gallery */
+        .hgal-sec { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 70px 0; }
+        .hgal-head { text-align: center; }
+        .hgal-sub { color: var(--muted); font-weight: 300; margin-top: 12px; }
+        .hgal { margin-top: 44px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .hgal::-webkit-scrollbar { display: none; }
+        .hgal.pinned { overflow: hidden; }
+        .hgal-track { display: flex; gap: 26px; padding: 12px clamp(18px, 7vw, 90px); width: max-content; }
+        .hcard { flex: 0 0 min(400px, 80vw); border-radius: 22px; padding: 34px; background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.012)); border: 1px solid var(--stroke); position: relative; overflow: hidden; min-height: 310px; display: flex; flex-direction: column; transition: transform .35s, border-color .35s; }
+        .hcard::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--grad-pm); }
+        .hcard.win::after { background: linear-gradient(90deg, var(--orange), var(--magenta)); }
+        .hcard:hover { transform: translateY(-6px); border-color: var(--stroke-str); }
+        .hc-num { font-family: var(--mono); font-weight: 800; font-size: 2.5rem; color: transparent; -webkit-text-stroke: 1.4px var(--stroke-str); line-height: 1; }
+        .hcard.win .hc-num { -webkit-text-stroke: 1.4px var(--orange); }
+        .hcard h3 { font-weight: 700; text-transform: uppercase; font-size: 1.32rem; margin: 18px 0 10px; letter-spacing: .01em; }
+        .hcard p { color: var(--muted); font-weight: 300; font-size: .97rem; flex: 1; }
+        .hc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+        .hc-tags span { font-family: var(--mono); font-size: .68rem; color: var(--muted); border: 1px solid var(--stroke); border-radius: 999px; padding: 5px 11px; }
 
         /* Skills accordion */
         .skills-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: center; }
@@ -240,7 +280,7 @@
         .proj-link-m { display: none; }
 
         /* Timeline */
-        .timeline { position: relative; max-width: 860px; margin: 0 auto; }
+        .timeline { position: relative; max-width: 860px; margin: 0 auto; perspective: 1100px; }
         .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: rgba(255,255,255,0.09); }
         .tl-prog { position: absolute; left: 7px; top: 8px; width: 2px; height: calc(100% - 16px); background: linear-gradient(var(--purple), var(--magenta), var(--orange)); transform-origin: top center; transform: scaleY(0); box-shadow: 0 0 14px rgba(224,42,210,0.55); will-change: transform; }
         .tl { position: relative; padding: 0 0 40px 42px; }
@@ -337,6 +377,7 @@
             .cur-dot, .cur-ring { display: none; }
         }
         @media (max-width: 460px) { .stats { grid-template-columns: 1fr; } .wrap { padding: 0 18px; } .proj { padding: 24px; } }
+        @media (max-width: 680px) { .ico3d { width: 46px; opacity: .5; filter: drop-shadow(0 8px 16px rgba(224,42,210,.3)); } .about-stats { gap: 24px 32px; } .i-lock, .i-nodes { left: 2%; } .i-shield, .i-key { right: 2%; } }
         @media (hover: none), (pointer: coarse) { .cur-dot, .cur-ring { display: none !important; } body.cursor-on, body.cursor-on a, body.cursor-on button { cursor: auto !important; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } .rv { opacity: 1; transform: none; } .aura { opacity: .4; } }
     </style>
@@ -378,6 +419,7 @@
     <section id="home">
         <div class="wrap hero">
             <canvas id="sphere" aria-hidden="true"></canvas>
+            <canvas id="gl" aria-hidden="true"></canvas>
             <div class="hero-emblem" aria-hidden="true"><img src="assets/hero-figure.jpg" alt=""></div>
 
             <div class="hero-top">
@@ -413,28 +455,41 @@
 
     <!-- ABOUT -->
     <section id="about">
-        <div class="wrap">
-            <div class="sec-head"><div style="text-align:center"><span class="kicker">About me</span></div><h2 class="sec-title silver">About me</h2></div>
-            <div class="about-grid">
-                <div class="about-copy rv">
-                    <p>I'm a dedicated cyber security professional and <strong>MSc Cyber Security</strong> graduate from Birmingham City University. My path started with a solid foundation in Computer Science and full-stack development, giving me an architectural understanding of how web applications and enterprise networks are actually built.</p>
-                    <p>That's a real advantage in offensive security: <strong>I know how to break systems because I understand how they're built.</strong> I specialise in penetration testing, red team operations and vulnerability assessment.</p>
-                    <p>I keep expanding my skill set with industry-recognised credentials across malware analysis, digital forensics and cloud security — bridging offensive exploitation and defensive remediation to secure tomorrow's infrastructure.</p>
-                    <div class="stats">
-                        <div class="stat glass spot"><div class="num" data-count="15" data-suffix="+">0</div><div class="lbl">Certifications</div></div>
-                        <div class="stat glass spot"><div class="num" data-count="2">0</div><div class="lbl">Degrees · BE + MSc</div></div>
-                        <div class="stat glass spot"><div class="num" data-count="1" data-suffix="st">0</div><div class="lbl">Hackathon win</div></div>
-                        <div class="stat glass spot"><div class="num" data-count="4">0</div><div class="lbl">Projects</div></div>
-                    </div>
-                </div>
-                <div class="facts glass spot rv d1">
-                    <h3>Quick facts</h3>
-                    <div class="frow"><span>Location</span><span>Birmingham, UK</span></div>
-                    <div class="frow"><span>Education</span><span>MSc Cyber Security</span></div>
-                    <div class="frow"><span>Focus</span><span>Offensive Security</span></div>
-                    <div class="frow"><span>Languages</span><span>English, Tamil</span></div>
-                    <div class="frow"><span>Status</span><span>Open to work</span></div>
-                </div>
+        <div class="about-icons" aria-hidden="true">
+            <span class="ico3d i-lock" data-par="0.12"><span class="ico-inner"><svg viewBox="0 0 120 120"><defs><linearGradient id="lkB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff66e8"/><stop offset="1" stop-color="#a8009b"/></linearGradient><linearGradient id="lkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edeef6"/><stop offset="1" stop-color="#9596a8"/></linearGradient></defs><path d="M38 56 V40 a22 22 0 0 1 44 0 V56" fill="none" stroke="url(#lkS)" stroke-width="11" stroke-linecap="round"/><rect x="29" y="53" width="62" height="51" rx="15" fill="url(#lkB)"/><path d="M39 63 q21 -11 42 0" stroke="rgba(255,255,255,.55)" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="76" r="7" fill="#3c0038"/><rect x="56.5" y="76" width="7" height="16" rx="3.5" fill="#3c0038"/></svg></span></span>
+            <span class="ico3d i-shield" data-par="-0.08"><span class="ico-inner"><svg viewBox="0 0 120 120"><defs><linearGradient id="shB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bd88ff"/><stop offset="1" stop-color="#5f16a6"/></linearGradient></defs><path d="M60 13 L97 28 V58 c0 27 -21 41 -37 47 C44 99 23 85 23 58 V28 Z" fill="url(#shB)"/><path d="M60 13 L97 28 V58 c0 27 -21 41 -37 47 Z" fill="rgba(255,255,255,.14)"/><path d="M45 60 l11 11 l20 -25" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            <span class="ico3d i-nodes" data-par="0.1"><span class="ico-inner"><svg viewBox="0 0 120 120"><g stroke="rgba(224,42,210,.55)" stroke-width="3"><line x1="60" y1="60" x2="30" y2="33"/><line x1="60" y1="60" x2="92" y2="40"/><line x1="60" y1="60" x2="39" y2="92"/><line x1="60" y1="60" x2="87" y2="86"/></g><circle cx="30" cy="33" r="9" fill="#7621b0"/><circle cx="92" cy="40" r="8" fill="#ff7a2a"/><circle cx="39" cy="92" r="8" fill="#36d0c4"/><circle cx="87" cy="86" r="9" fill="#b600a8"/><circle cx="60" cy="60" r="15" fill="#e02ad2"/><ellipse cx="55" cy="55" rx="6" ry="4" fill="rgba(255,255,255,.5)"/></svg></span></span>
+            <span class="ico3d i-key" data-par="-0.12"><span class="ico-inner"><svg viewBox="0 0 120 120"><defs><linearGradient id="kyB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa64d"/><stop offset="1" stop-color="#e8631a"/></linearGradient></defs><g transform="rotate(45 60 60)"><circle cx="60" cy="33" r="19" fill="none" stroke="url(#kyB)" stroke-width="11"/><circle cx="60" cy="33" r="6" fill="#2a1400"/><rect x="54" y="48" width="12" height="48" rx="4" fill="url(#kyB)"/><rect x="54" y="72" width="22" height="9" rx="3" fill="url(#kyB)"/><rect x="54" y="87" width="16" height="8" rx="3" fill="url(#kyB)"/></g></svg></span></span>
+        </div>
+        <div class="wrap about-wrap">
+            <div class="sec-head"><div style="text-align:center"><span class="kicker">Who I am</span></div><h2 class="sec-title silver">About me</h2></div>
+            <p class="about-lead reveal-text">I'm a cybersecurity professional with an <b>MSc in Cyber Security (Distinction)</b> from Birmingham City University, based in Birmingham, UK. I founded <b>ENUMGRID</b>, a network-enumeration platform, and I specialise in penetration testing, red teaming and digital forensics — I break systems because I understand how they're built. Let's build something secure together.</p>
+            <div class="about-stats rv">
+                <div class="astat"><div class="num" data-count="15" data-suffix="+">0</div><div class="lbl">Certifications</div></div>
+                <div class="astat"><div class="num" data-count="1" data-suffix="st">0</div><div class="lbl">Hackathon win</div></div>
+                <div class="astat"><div class="num" data-count="2">0</div><div class="lbl">Degrees · BE + MSc</div></div>
+                <div class="astat"><div class="num" data-count="4">0</div><div class="lbl">Projects shipped</div></div>
+            </div>
+            <div class="about-cta rv d1"><span class="status-chip"><i></i> Open to work</span><a href="#contact" class="btn primary magnetic" data-cursor>Contact me</a></div>
+        </div>
+        </div>
+    </section>
+
+    <!-- CAPABILITIES — pinned horizontal gallery -->
+    <section id="focus" class="hgal-sec">
+        <div class="wrap hgal-head">
+            <div style="text-align:center"><span class="kicker">What I bring</span></div>
+            <h2 class="sec-title silver">Capabilities</h2>
+            <p class="hgal-sub">Six disciplines I work across — keep scrolling to move through them.</p>
+        </div>
+        <div class="hgal" id="hgal">
+            <div class="hgal-track" id="hgalTrack">
+                <article class="hcard spot"><span class="hc-num">01</span><h3>Penetration Testing</h3><p>Black-box to white-box testing of web apps, networks and APIs with a real attacker's mindset.</p><div class="hc-tags"><span>OWASP Top 10</span><span>Burp Suite</span><span>Exploitation</span></div></article>
+                <article class="hcard spot"><span class="hc-num">02</span><h3>Red Team Ops</h3><p>Adversary emulation, social engineering and post-exploitation that mirror how real intrusions unfold.</p><div class="hc-tags"><span>Metasploit</span><span>C2</span><span>Evasion</span></div></article>
+                <article class="hcard spot"><span class="hc-num">03</span><h3>Digital Forensics</h3><p>Turning signals into evidence across disk, memory and logs — then driving containment.</p><div class="hc-tags"><span>Autopsy</span><span>Volatility</span><span>Incident Response</span></div></article>
+                <article class="hcard spot"><span class="hc-num">04</span><h3>Malware Analysis</h3><p>Static and dynamic triage of malicious binaries to understand capability, intent and indicators.</p><div class="hc-tags"><span>Sandboxing</span><span>Reversing</span><span>YARA</span></div></article>
+                <article class="hcard spot"><span class="hc-num">05</span><h3>Cloud Security</h3><p>Reviewing cloud workloads and identity for misconfiguration and privilege-escalation paths.</p><div class="hc-tags"><span>AWS</span><span>IAM</span><span>Hardening</span></div></article>
+                <article class="hcard win spot"><span class="hc-num">06</span><h3>Threat Intel &amp; Monitoring</h3><p>SIEM detection, threat hunting and risk scoring — the thinking behind ENUMGRID.</p><div class="hc-tags"><span>Splunk</span><span>SOC</span><span>Risk Scoring</span></div></article>
             </div>
         </div>
     </section>
@@ -563,13 +618,13 @@
     <section id="experience">
         <div class="wrap">
             <div class="sec-head"><div style="text-align:center"><span class="kicker">The road so far</span></div><h2 class="sec-title">Journey</h2></div>
-            <div class="timeline">
+            <div class="timeline gsap-tl">
                 <div class="tl-prog" aria-hidden="true"></div>
-                <div class="tl rv"><div class="date">SEP 2025 — SEP 2026</div><h3>MSc Cyber Security</h3><div class="org">Birmingham City University, UK</div><p>Advanced study of offensive security and risk management, graduating with Distinction.</p></div>
-                <div class="tl rv"><div class="date">DEC 2025</div><h3>Cyber Security Intern</h3><div class="org">Deloitte · Job Simulation</div><p>Analysed enterprise security frameworks and assisted in evaluating organisational risk postures.</p></div>
-                <div class="tl rv"><div class="date">DEC 2025</div><h3>Analyst Intern</h3><div class="org">Tata Group · Job Simulation</div><p>Performed analytical tasks in threat monitoring and security incident-response simulations.</p></div>
-                <div class="tl rv"><div class="date">FEB 2024 — AUG 2024</div><h3>Full Stack Developer</h3><div class="org">Invoking System Pvt. Ltd.</div><p>Collaborated with senior developers to build an export website using React and JavaScript.</p></div>
-                <div class="tl rv"><div class="date">APR 2019 — APR 2023</div><h3>B.E. Computer Science &amp; Engineering</h3><div class="org">Anjalai Ammal Mahalingam Engineering College, India</div><p>First Class honours (80%) — the engineering foundation for my security work.</p></div>
+                <div class="tl"><div class="date">SEP 2025 — SEP 2026</div><h3>MSc Cyber Security</h3><div class="org">Birmingham City University, UK</div><p>Advanced study of offensive security and risk management, graduating with Distinction.</p></div>
+                <div class="tl"><div class="date">DEC 2025</div><h3>Cyber Security Intern</h3><div class="org">Deloitte · Job Simulation</div><p>Analysed enterprise security frameworks and assisted in evaluating organisational risk postures.</p></div>
+                <div class="tl"><div class="date">DEC 2025</div><h3>Analyst Intern</h3><div class="org">Tata Group · Job Simulation</div><p>Performed analytical tasks in threat monitoring and security incident-response simulations.</p></div>
+                <div class="tl"><div class="date">FEB 2024 — AUG 2024</div><h3>Full Stack Developer</h3><div class="org">Invoking System Pvt. Ltd.</div><p>Collaborated with senior developers to build an export website using React and JavaScript.</p></div>
+                <div class="tl"><div class="date">APR 2019 — APR 2023</div><h3>B.E. Computer Science &amp; Engineering</h3><div class="org">Anjalai Ammal Mahalingam Engineering College, India</div><p>First Class honours (80%) — the engineering foundation for my security work.</p></div>
             </div>
         </div>
     </section>
@@ -652,6 +707,8 @@
 
     <button class="top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
 
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/ScrollTrigger.min.js"></script>
     <script>
     (function () {
         "use strict";
@@ -721,6 +778,7 @@
             var marquee = document.querySelector('.marquee'), mqTrack = document.querySelector('.mq-track');
             var titles = Array.prototype.slice.call(document.querySelectorAll('.sec-title'));
             var frameImg = document.querySelector('.browser img');
+            var pars = Array.prototype.slice.call(document.querySelectorAll('[data-par]'));
 
             if (reduce) {
                 if (tlProg) tlProg.style.transform = 'scaleY(1)';
@@ -784,16 +842,82 @@
                     frameImg.style.transform = 'translate3d(0,' + fo.toFixed(2) + 'px,0) scale(1.1)';
                 }
 
+                // Floating-element parallax ([data-par] = speed/direction)
+                for (var pi = 0; pi < pars.length; pi++) {
+                    var pe = pars[pi], sp = parseFloat(pe.getAttribute('data-par')) || 0.1;
+                    var pr2 = pe.getBoundingClientRect();
+                    var pv = (pr2.top + pr2.height / 2 - vh / 2) * sp;
+                    pv = pv < -90 ? -90 : pv > 90 ? 90 : pv;
+                    pe.style.transform = 'translate3d(0,' + pv.toFixed(1) + 'px,0)';
+                }
+
                 requestAnimationFrame(fx);
             }
             requestAnimationFrame(fx);
         })();
 
+        // ---- GSAP cinematic scroll (word reveal; journey + gallery added below) ----
+        if (window.gsap && window.ScrollTrigger && !reduce) {
+            gsap.registerPlugin(ScrollTrigger);
+
+            function wrapWords(el) {
+                var out = [];
+                Array.prototype.forEach.call(el.childNodes, function (node) {
+                    if (node.nodeType === 3) {
+                        node.textContent.split(/(\s+)/).forEach(function (tok) {
+                            if (/^\s+$/.test(tok)) out.push(document.createTextNode(tok));
+                            else if (tok) { var s = document.createElement('span'); s.className = 'word'; s.textContent = tok; out.push(s); }
+                        });
+                    } else if (node.nodeType === 1) {
+                        var tag = node.tagName.toLowerCase();
+                        node.textContent.split(/(\s+)/).forEach(function (tok) {
+                            if (/^\s+$/.test(tok)) out.push(document.createTextNode(tok));
+                            else if (tok) { var s = document.createElement('span'); s.className = 'word'; var inner = document.createElement(tag); inner.textContent = tok; s.appendChild(inner); out.push(s); }
+                        });
+                    }
+                });
+                el.innerHTML = ''; out.forEach(function (n) { el.appendChild(n); });
+            }
+
+            Array.prototype.forEach.call(document.querySelectorAll('.reveal-text'), function (el) {
+                wrapWords(el);
+                gsap.fromTo(el.querySelectorAll('.word'), { opacity: 0.15 }, {
+                    opacity: 1, ease: 'none', stagger: 0.4,
+                    scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 60%', scrub: 0.5 }
+                });
+            });
+
+            // Journey — cinematic scrubbed 3D entrance per entry
+            Array.prototype.forEach.call(document.querySelectorAll('.gsap-tl .tl'), function (card) {
+                gsap.from(card, {
+                    opacity: 0, y: 72, rotateX: -24, scale: 0.95, transformOrigin: '50% 0%',
+                    ease: 'power2.out',
+                    scrollTrigger: { trigger: card, start: 'top 90%', end: 'top 56%', scrub: 0.6 }
+                });
+            });
+
+            // Capabilities — pin the section and scrub the card row sideways (desktop); swipe elsewhere
+            var hgal = document.getElementById('hgal'), htrack = document.getElementById('hgalTrack'), hsec = document.getElementById('focus');
+            if (hgal && htrack && hsec && window.innerWidth >= 900) {
+                var hlen = function () { return Math.max(0, htrack.scrollWidth - window.innerWidth); };
+                hgal.classList.add('pinned');
+                gsap.to(htrack, {
+                    x: function () { return -hlen(); }, ease: 'none',
+                    scrollTrigger: {
+                        trigger: hsec, start: 'top top', end: function () { return '+=' + hlen(); },
+                        pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true
+                    }
+                });
+            }
+
+            window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+        }
+
         // Count-up
         var counted = false;
         function counts() {
             if (counted) return;
-            var nums = document.querySelectorAll('.stat .num'); if (!nums.length) return;
+            var nums = document.querySelectorAll('[data-count]'); if (!nums.length) return;
             if (nums[0].getBoundingClientRect().top > window.innerHeight - 40) return;
             counted = true;
             nums.forEach(function (el) {
@@ -809,8 +933,11 @@
         var secs = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
         var links = Array.prototype.slice.call(navLinks.querySelectorAll('a[href^="#"]'));
         function spy() {
-            var pos = (window.scrollY || 0) + 140, cur = '';
-            secs.forEach(function (s) { if (s.offsetTop <= pos) cur = s.id; });
+            var line = 150, cur = '';
+            for (var i = 0; i < secs.length; i++) {
+                var r = secs[i].getBoundingClientRect();
+                if (r.top <= line && r.bottom > line) { cur = secs[i].id; break; }
+            }
             links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
         }
         window.addEventListener('scroll', spy, { passive: true }); spy();
@@ -932,6 +1059,99 @@
         });
 
         document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+    </script>
+
+    <!-- Hero WebGL node-network (Three.js) — desktop only, lazy-loaded, 2D canvas is the fallback -->
+    <script>
+    (function () {
+        "use strict";
+        var canvas = document.getElementById('gl');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var big = window.innerWidth >= 900 && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        function webglOK() { try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { return false; } }
+        if (!canvas || reduce || !big || !webglOK()) return;
+
+        import('./assets/vendor/three.module.min.js').then(function (THREE) { build(THREE); }).catch(function () {});
+
+        function dotTexture(THREE) {
+            var c = document.createElement('canvas'); c.width = c.height = 64; var g = c.getContext('2d');
+            var grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(0.35, 'rgba(255,255,255,0.9)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+            g.fillStyle = grd; g.beginPath(); g.arc(32, 32, 32, 0, Math.PI * 2); g.fill();
+            var t = new THREE.CanvasTexture(c); t.needsUpdate = true; return t;
+        }
+
+        function build(THREE) {
+            var renderer;
+            try { renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true }); }
+            catch (e) { return; }
+            renderer.setClearColor(0x000000, 0);
+
+            var scene = new THREE.Scene();
+            var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+            camera.position.z = 3.25;
+            var group = new THREE.Group(); scene.add(group);
+
+            var N = 94, R = 1.4;
+            var pal = [[0.878, 0.164, 0.823], [0.713, 0.0, 0.658], [0.462, 0.129, 0.690], [1.0, 0.478, 0.164], [0.212, 0.816, 0.768]];
+            var pos = new Float32Array(N * 3), col = new Float32Array(N * 3), pp = [];
+            for (var i = 0; i < N; i++) {
+                var phi = Math.acos(1 - 2 * (i + 0.5) / N), th = Math.PI * (1 + Math.sqrt(5)) * i;
+                var x = Math.sin(phi) * Math.cos(th), y = Math.sin(phi) * Math.sin(th), z = Math.cos(phi);
+                pp.push([x * R, y * R, z * R]);
+                pos[i * 3] = x * R; pos[i * 3 + 1] = y * R; pos[i * 3 + 2] = z * R;
+                var c = Math.random() < 0.3 ? pal[(Math.random() * pal.length) | 0] : [0.82, 0.80, 0.87];
+                col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+            }
+            var pg = new THREE.BufferGeometry();
+            pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            pg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+            var points = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.13, map: dotTexture(THREE), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+            group.add(points);
+
+            var lp = [], thr = (R * 0.52) * (R * 0.52);
+            for (var a = 0; a < N; a++) for (var b = a + 1; b < N; b++) {
+                var dx = pp[a][0] - pp[b][0], dy = pp[a][1] - pp[b][1], dz = pp[a][2] - pp[b][2];
+                if (dx * dx + dy * dy + dz * dz < thr) lp.push(pp[a][0], pp[a][1], pp[a][2], pp[b][0], pp[b][1], pp[b][2]);
+            }
+            var lg = new THREE.BufferGeometry();
+            lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
+            group.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xe02ad2, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false })));
+
+            function resize() {
+                var r = canvas.getBoundingClientRect(), w = r.width || 600, h = r.height || 600;
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setSize(w, h, false);
+                camera.aspect = w / h; camera.updateProjectionMatrix();
+            }
+            resize(); window.addEventListener('resize', resize);
+
+            var baseSpin = 0.0016, dragVX = 0, dragVY = 0, dragging = false, px = 0, py = 0, mx = 0, my = 0;
+            canvas.addEventListener('pointerdown', function (e) { dragging = true; px = e.clientX; py = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
+            canvas.addEventListener('pointermove', function (e) {
+                mx = (e.clientX / window.innerWidth - 0.5); my = (e.clientY / window.innerHeight - 0.5);
+                if (!dragging) return; dragVY += (e.clientX - px) * 0.0009; dragVX += (e.clientY - py) * 0.0009; px = e.clientX; py = e.clientY;
+            });
+            function up() { dragging = false; } canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+            window.addEventListener('mousemove', function (e) { mx = (e.clientX / window.innerWidth - 0.5); my = (e.clientY / window.innerHeight - 0.5); });
+
+            var home = document.getElementById('home'); if (home) home.classList.add('webgl-on');
+            var shown = false;
+            function animate() {
+                group.rotation.y += baseSpin + dragVY;
+                group.rotation.x += dragVX;
+                if (group.rotation.x > 0.6) group.rotation.x = 0.6; else if (group.rotation.x < -0.6) group.rotation.x = -0.6;
+                dragVX *= 0.93; dragVY *= 0.93;
+                camera.position.x += (mx * 0.6 - camera.position.x) * 0.045;
+                camera.position.y += (-my * 0.5 - camera.position.y) * 0.045;
+                camera.lookAt(0, 0, 0);
+                renderer.render(scene, camera);
+                if (!shown) { shown = true; canvas.style.opacity = '1'; }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
     })();
     </script>
 </body>
