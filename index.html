@@ -363,6 +363,66 @@ function network(n, r, thresh, colA, colB, edgeCol) {
   return { group, nodes: P, edgeMat: em, ptMat: pm };
 }
 
+/* ---- rasterized emblem -> glowing node cloud (dragon / hacker sigil) ---- */
+function crc(p0, p1, p2, p3, t) { const t2 = t * t, t3 = t2 * t; return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3); }
+function stampSpine(ctx, pts, radii, steps) {
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || pts[i + 1];
+    for (let s = 0; s <= steps; s++) { const t = s / steps;
+      const X = crc(p0[0], p1[0], p2[0], p3[0], t), Y = crc(p0[1], p1[1], p2[1], p3[1], t), R = lerp(radii[i], radii[i + 1], t);
+      ctx.beginPath(); ctx.arc(X, Y, Math.max(R, 0.5), 0, TAU); ctx.fill(); }
+  }
+}
+function drawDragon(ctx, Sz) {
+  // coiled body: head (upper) sweeping down into a curled tail (lower-right)
+  stampSpine(ctx, [[352, 150], [300, 118], [244, 150], [220, 222], [230, 302], [282, 362], [350, 376], [390, 314], [360, 252], [304, 246]],
+    [12, 34, 38, 32, 30, 28, 24, 18, 11, 6], 32);
+  // two horns off the crown
+  stampSpine(ctx, [[300, 118], [284, 84], [258, 54]], [13, 6, 2], 18);
+  stampSpine(ctx, [[308, 116], [321, 80], [328, 48]], [11, 5, 2], 18);
+  // open mouth: upper snout + lower jaw prong
+  stampSpine(ctx, [[342, 142], [390, 148], [410, 162]], [14, 7, 2], 16);
+  stampSpine(ctx, [[352, 168], [384, 186], [356, 202]], [11, 7, 3], 16);
+  // jagged back-ridge spikes on the outer edge
+  stampSpine(ctx, [[220, 220], [190, 200], [172, 206]], [8, 4, 1], 14);
+  stampSpine(ctx, [[230, 300], [198, 292], [180, 304]], [8, 4, 1], 14);
+  stampSpine(ctx, [[280, 360], [272, 398], [286, 418]], [7, 4, 1], 14);
+  // punch an eye
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath(); ctx.arc(312, 150, 6.5, 0, TAU); ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+}
+function emblem(N, scaleW, draw) {
+  const Sz = 512, c = document.createElement('canvas'); c.width = c.height = Sz;
+  const x = c.getContext('2d'); x.clearRect(0, 0, Sz, Sz);
+  x.fillStyle = '#fff'; x.lineCap = 'round'; x.lineJoin = 'round';
+  draw(x, Sz);
+  const data = x.getImageData(0, 0, Sz, Sz).data, op = [];
+  for (let py = 0; py < Sz; py += 2) for (let px = 0; px < Sz; px += 2) if (data[(py * Sz + px) * 4 + 3] > 40) op.push([px, py]);
+  for (let i = op.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0, t = op[i]; op[i] = op[j]; op[j] = t; }
+  const take = op.slice(0, Math.min(N, op.length));
+  let cx = 0, cy = 0; for (const p of take) { cx += p[0]; cy += p[1]; } cx /= take.length; cy /= take.length;
+  const wpp = scaleW / Sz, P = [], pos = [], col = [];
+  let minY = 1e9, maxY = -1e9;
+  for (const [px, py] of take) { const wy = -(py - cy) * wpp; if (wy < minY) minY = wy; if (wy > maxY) maxY = wy; }
+  const cA = new THREE.Color(PUR), cB = new THREE.Color(MAG), tmp = new THREE.Color();
+  for (const [px, py] of take) {
+    const v = new THREE.Vector3((px - cx) * wpp, -(py - cy) * wpp, spread(0.55));
+    P.push(v); pos.push(v.x, v.y, v.z);
+    tmp.copy(cA).lerp(cB, clamp((v.y - minY) / (maxY - minY || 1), 0, 1)); col.push(tmp.r, tmp.g, tmp.b);
+  }
+  const group = new THREE.Group();
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); pg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  const pm = new THREE.PointsMaterial({ size: 0.3, map: GLOW, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+  group.add(new THREE.Points(pg, pm));
+  const ep = [];
+  for (let i = 0; i < P.length; i++) { let links = 0; for (let j = i + 1; j < P.length; j++) if (P[i].distanceTo(P[j]) < 0.8 && links < 3) { ep.push(P[i].x, P[i].y, P[i].z, P[j].x, P[j].y, P[j].z); links++; } }
+  const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.Float32BufferAttribute(ep, 3));
+  const em = new THREE.LineBasicMaterial({ color: MAG, transparent: true, opacity: 0.14, depthWrite: false, blending: THREE.AdditiveBlending });
+  group.add(new THREE.LineSegments(eg, em));
+  return { group, nodes: P, edgeMat: em, ptMat: pm };
+}
+
 /* fullscreen blit */
 const FS_VERT = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}';
 const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -437,15 +497,18 @@ function placeCamera(sc) {
    ========================================================================== */
 function buildS1(sc) {
   sc.scene.background = new THREE.Color(BG);
-  sc.scene.fog = new THREE.Fog(BG, 11, 36);
+  sc.scene.fog = new THREE.Fog(BG, 13, 42);
   sc.scene.add(new THREE.AmbientLight(0xffffff, 0.6));
   sc.scene.add(makeParticles({ count: 320, x: [-34, 34], y: [-22, 22], z: [-34, -6], size: [0.02, 0.08], opacity: 0.4, soft: 0.7, color: 0x8a6fb0 }));
-  const net = network(isPhone ? 120 : 180, 4.2, 1.55, MAG, PUR, MAG);
-  sc.scene.add(net.group);
+  const emb = emblem(isPhone ? 200 : 340, 13, drawDragon);
+  emb.group.position.y = 2.0;
+  sc.scene.add(emb.group);
   sc.update = (dt, t) => {
-    net.group.rotation.y = t * 0.06; net.group.rotation.x = Math.sin(t * 0.1) * 0.12;
-    net.group.scale.setScalar(1 + Math.sin(t * 0.5) * 0.015);
-    net.edgeMat.opacity = 0.1 + 0.06 * (0.5 + 0.5 * Math.sin(t * 1.2));
+    emb.group.rotation.z = Math.sin(t * 0.25) * 0.05;
+    emb.group.rotation.y = Math.sin(t * 0.18) * 0.09;
+    emb.group.position.y = 2.0 + Math.sin(t * 0.5) * 0.12;
+    emb.group.scale.setScalar(1 + Math.sin(t * 0.6) * 0.02);
+    emb.edgeMat.opacity = 0.1 + 0.07 * (0.5 + 0.5 * Math.sin(t * 1.3));
   };
 }
 
