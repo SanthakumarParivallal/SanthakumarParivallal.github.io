@@ -3,7 +3,7 @@
    ============================================================ */
 import { renderNav, renderApp } from './render.js';
 import { initUI, initLoader } from './interactions.js';
-import { initBackground } from './background.js';
+import { initScene3d } from './scene3d.js';
 
 (async function boot() {
   let D;
@@ -26,7 +26,9 @@ import { initBackground } from './background.js';
   renderApp(D);
   const yr = document.getElementById('year'); if (yr) yr.textContent = new Date().getFullYear();
 
-  initBackground();
+  let scene = null;
+  try { scene = initScene3d(); } catch (err) { console.warn('3D scene failed, continuing without it:', err); }
+
   const ui = initUI(D);
-  initLoader(D, () => ui.heroIntro());
+  initLoader(D, () => ui.heroIntro(() => scene && scene.revealHero()));
 })();

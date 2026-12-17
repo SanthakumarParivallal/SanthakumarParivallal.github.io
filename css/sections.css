@@ -40,26 +40,18 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45de
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;z-index:3;overflow:hidden}
 .hero-inner{text-align:center;padding:0 1.2rem;position:relative;z-index:4}
-.hero-dragon-wrap{position:absolute;top:50%;left:50%;transform:translate(-50%,-54%);width:min(760px,92vw);z-index:3;pointer-events:none}
-.hero-dragon{filter:drop-shadow(0 0 22px rgba(224,42,210,.5)) drop-shadow(0 0 60px rgba(118,33,176,.35))}
-.hero-dragon svg{width:100%;height:auto;display:block;overflow:visible;animation:dragfloat 7s ease-in-out infinite}
-@keyframes dragfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.hero-dragon .dg-fill{fill:rgba(224,42,210,.045)}
-.hero-dragon .dg-stroke{fill:none;stroke:url(#dgrad);stroke-width:3.4;
-  stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
-  filter:drop-shadow(0 0 4px rgba(255,61,240,.9))}
-.hero-dragon.drawn .dg-stroke{stroke-dashoffset:0;transition:stroke-dashoffset 2.6s var(--ease)}
-.hero-dragon .dg-eye{fill:var(--org);filter:drop-shadow(0 0 7px var(--org));opacity:0}
-.hero-dragon.drawn .dg-eye{opacity:1;transition:opacity .6s 2.1s}
+/* soft scrim so the name reads over the 3D dragon, fading out to keep depth */
+.hero-inner::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(58% 52% at 50% 48%,rgba(5,5,10,.74),rgba(5,5,10,.34) 56%,transparent 78%)}
 
-.hero-kicker{font-family:var(--mono);font-size:clamp(.6rem,1.3vw,.8rem);letter-spacing:.34em;text-transform:uppercase;color:var(--mag-br);opacity:.9;margin-bottom:1.4rem}
-.hero-name{font-weight:300;font-size:clamp(2.6rem,9vw,7rem);line-height:.95;letter-spacing:-.01em;text-shadow:0 2px 40px rgba(0,0,0,.6)}
+.hero-kicker{font-family:var(--mono);font-size:clamp(.6rem,1.3vw,.8rem);letter-spacing:.34em;text-transform:uppercase;color:var(--mag-br);opacity:.9;margin-bottom:1.4rem;text-shadow:0 0 18px rgba(5,5,10,.9)}
+.hero-name{font-weight:300;font-size:clamp(2.6rem,9vw,7rem);line-height:.95;letter-spacing:-.01em;text-shadow:0 2px 40px rgba(0,0,0,.8),0 0 70px rgba(0,0,0,.5)}
 .hero-name .l2{display:block;font-weight:600}
-.hero-role{font-family:var(--mono);font-size:clamp(.9rem,2vw,1.3rem);color:var(--ink);margin-top:1.4rem;height:1.5em}
+.hero-role{font-family:var(--mono);font-size:clamp(.9rem,2vw,1.3rem);color:var(--ink);margin-top:1.4rem;height:1.5em;text-shadow:0 1px 18px rgba(5,5,10,.85)}
 .hero-role .pre{color:var(--grn)}
 .hero-role .typed{color:var(--mag-br)}
 .hero-role .caret{color:var(--mag-br);animation:blink 1s steps(1) infinite}
-.hero-sub{color:var(--muted);margin-top:1rem;font-size:clamp(.95rem,1.4vw,1.15rem);max-width:40rem;margin-inline:auto}
+.hero-sub{color:var(--ink);margin-top:1rem;font-size:clamp(.95rem,1.4vw,1.15rem);max-width:40rem;margin-inline:auto;text-shadow:0 1px 16px rgba(5,5,10,.9)}
 .hero-actions{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
 
 /* HUD corners */
@@ -227,3 +219,11 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45de
 .to-top.show{opacity:1;transform:none;pointer-events:auto}
 .to-top:hover{border-color:var(--mag);box-shadow:0 0 18px rgba(224,42,210,.35)}
 .to-top svg{width:1.1rem;height:1.1rem}
+
+/* ---------- legibility over the cinematic 3D world ---------- */
+.sec-head h2{text-shadow:0 2px 26px rgba(5,5,10,.8),0 0 10px rgba(5,5,10,.55)}
+.sec-head .idx{text-shadow:0 1px 12px rgba(5,5,10,.85)}
+.about-body,.about-sign{text-shadow:0 1px 16px rgba(5,5,10,.9)}
+.eg-brand,.eg-body,.feat li,.eg-status{text-shadow:0 1px 14px rgba(5,5,10,.85)}
+.tl-date,.tl-org,.timeline h3,.tl-item p{text-shadow:0 1px 14px rgba(5,5,10,.8)}
+.foot-big,.foot-sub,.foot-bottom{text-shadow:0 1px 16px rgba(5,5,10,.85)}

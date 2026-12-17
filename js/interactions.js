@@ -162,22 +162,6 @@ function initAboutWords() {
   });
 }
 
-/* ---------- dragon draw + parallax ---------- */
-function initDragon() {
-  const wrap = document.getElementById('dragon'); if (!wrap) return null;
-  const stroke = wrap.querySelector('.dg-stroke');
-  try { wrap.style.setProperty('--len', Math.ceil(stroke.getTotalLength())); } catch (e) {}
-  if (!reduce) {
-    gsap.to(wrap, { yPercent: -16, opacity: 0.22, ease: 'none', scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true } });
-    if (fine) {
-      const qx = gsap.quickTo(wrap, 'x', { duration: 0.6, ease: 'power3' });
-      const qy = gsap.quickTo(wrap, 'y', { duration: 0.6, ease: 'power3' });
-      addEventListener('pointermove', e => { qx((e.clientX / innerWidth - 0.5) * 30); qy((e.clientY / innerHeight - 0.5) * 20); }, { passive: true });
-    }
-  }
-  return () => requestAnimationFrame(() => wrap.classList.add('drawn'));
-}
-
 /* ---------- journey timeline scrub ---------- */
 function initJourney() {
   const tl = document.getElementById('timeline'); if (!tl) return;
@@ -233,7 +217,7 @@ function initMicro() {
 }
 
 /* ---------- hero intro ---------- */
-function heroIntro(startDragon) {
+function heroIntro(onHero) {
   const tl = gsap.timeline();
   tl.from('.hero-kicker', { y: 20, opacity: 0, duration: 0.6, ease: 'power3.out' })
     .from('.hero-name', { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out' }, '-=0.3')
@@ -241,7 +225,7 @@ function heroIntro(startDragon) {
     .from('.hero-sub', { y: 16, opacity: 0, duration: 0.5 }, '-=0.3')
     .from('.hero-actions', { y: 16, opacity: 0, duration: 0.5 }, '-=0.3')
     .from('.scroll-cue', { opacity: 0, duration: 0.6 }, '-=0.1');
-  startDragon && startDragon();
+  onHero && onHero();
 }
 
 export function initUI(D) {
@@ -256,9 +240,8 @@ export function initUI(D) {
   initForm(D.social.email);
   initMicro();
   initTyped(D.identity.roles);
-  const startDragon = initDragon();
   // refresh after fonts/images settle
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
   addEventListener('load', () => ScrollTrigger.refresh());
-  return { heroIntro: () => heroIntro(startDragon) };
+  return { heroIntro: onHero => heroIntro(onHero) };
 }

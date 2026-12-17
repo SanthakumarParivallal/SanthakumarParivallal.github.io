@@ -37,8 +37,7 @@ ul{list-style:none}
 ::-webkit-scrollbar-thumb:hover{background:var(--mag)}
 
 /* ---------- fixed background layers ---------- */
-#net,#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
-#matrix{z-index:1;opacity:.38;mix-blend-mode:screen}
+#webgl{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none}
 .bg-grad{position:fixed;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(120% 80% at 50% -10%,rgba(118,33,176,.22),transparent 60%),
              radial-gradient(90% 60% at 100% 100%,rgba(224,42,210,.12),transparent 55%),
@@ -96,5 +95,4 @@ body.has-cursor a,body.has-cursor button{cursor:none}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-  #matrix{display:none}
 }

@@ -7,18 +7,6 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const tags = arr => `<div class="tags">${arr.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>`;
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
 
-function dragonSVG() {
-  return `<div class="hero-dragon-wrap"><div class="hero-dragon" id="dragon">
-    <svg viewBox="0 0 640 512" aria-hidden="true">
-      <defs><linearGradient id="dgrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ff57e6"/><stop offset=".5" stop-color="#b600a8"/><stop offset="1" stop-color="#7621b0"/>
-      </linearGradient></defs>
-      <path class="dg-fill" d="${DRAGON_PATH}"/>
-      <path class="dg-stroke" d="${DRAGON_PATH}"/>
-      <circle class="dg-eye" cx="566" cy="112" r="7.5"/>
-    </svg></div></div>`;
-}
-
 export function renderNav(D) {
   const nav = document.getElementById('navLinks');
   if (nav) nav.innerHTML =
@@ -35,7 +23,6 @@ export function renderApp(D) {
 
   const hero = `
   <header class="hero" id="home">
-    ${dragonSVG()}
     <div class="hud" aria-hidden="true"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
       <div class="hud-tag">// secure session active</div></div>
     <div class="hero-inner">
