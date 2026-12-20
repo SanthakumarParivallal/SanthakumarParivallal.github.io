@@ -9,7 +9,7 @@
     "intro": "Founder of ENUMGRID — I break systems because I understand how they're built.",
     "location": "Birmingham, United Kingdom",
     "heroTagline": "a cyber-security engineer breaking systems to secure how they're built",
-    "portrait": "",
+    "portrait": "/assets/hero-portrait.webp",
     "available": "Available for security roles & collaborations — Birmingham, UK",
     "boot": [
       "root@enumgrid:~# ./init_secure_session",

@@ -12,9 +12,12 @@
   font-size:clamp(1.6rem,4.5vw,3.4rem);line-height:1;margin-bottom:-.1em}
 .hero-name{font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.82;
   font-size:clamp(3rem,12vw,11rem);white-space:nowrap}
+/* brighter flame wordmark — legible on the light bg AND over the dark portrait */
+.hero-lead,.hero-name{background-image:linear-gradient(180deg,#FF6A2E 0%,#F42F15 52%,#E01C11 100%)}
 .hero-portrait{position:absolute;left:0;right:0;margin-inline:auto;bottom:clamp(4.2rem,11vh,6.4rem);
-  z-index:10;width:clamp(248px,33vw,470px);will-change:transform}
-.hero-portrait img{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 50px rgba(42,10,12,.22))}
+  z-index:0;width:clamp(248px,33vw,470px)}
+.hero-portrait img{width:100%;aspect-ratio:5/6;object-fit:cover;object-position:center 28%;display:block;
+  border-radius:999px 999px 36px 36px;box-shadow:0 30px 55px rgba(42,10,12,.3);border:2px solid rgba(255,255,255,.14)}
 .portrait-ph{position:relative;width:100%;aspect-ratio:5/6;border-radius:999px 999px 36px 36px;overflow:hidden;
   background:radial-gradient(120% 90% at 50% 10%,#ffd9cf,transparent 60%),var(--btn);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;text-align:center;
