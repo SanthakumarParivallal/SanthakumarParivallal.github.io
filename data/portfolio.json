@@ -8,6 +8,9 @@
     "roles": ["Penetration Tester", "Red Team Operator", "ISO 27001 Lead Auditor", "Digital Forensics Investigator", "Security Analyst"],
     "intro": "Founder of ENUMGRID — I break systems because I understand how they're built.",
     "location": "Birmingham, United Kingdom",
+    "heroTagline": "a cyber-security engineer breaking systems to secure how they're built",
+    "portrait": "",
+    "available": "Available for security roles & collaborations — Birmingham, UK",
     "boot": [
       "root@enumgrid:~# ./init_secure_session",
       "[ ok ] loading identity module",
@@ -18,6 +21,12 @@
       "access granted — welcome, operator"
     ]
   },
+  "marquee": [
+    "Penetration Testing", "Red Teaming", "Digital Forensics", "Malware Analysis",
+    "Cloud Security", "Threat Intel", "Nmap", "Python", "FastAPI", "Burp Suite",
+    "MITRE ATT&CK", "SIEM", "OSINT", "Incident Response", "IAM", "Machine Learning",
+    "ISO 27001", "Network Security", "Reverse Engineering", "Risk Analysis"
+  ],
   "social": {
     "github": "https://github.com/SanthakumarParivallal",
     "linkedin": "https://www.linkedin.com/in/santhakumar-parivallal-81307230a",
